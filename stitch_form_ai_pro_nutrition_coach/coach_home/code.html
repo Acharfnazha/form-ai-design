@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FORM AI | AI Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .coach-gradient {
+            background: linear-gradient(135deg, #3cddc7 0%, #00a6e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-tertiary": "#003731",
+                        "surface": "#051424",
+                        "secondary": "#7bd0ff",
+                        "tertiary": "#3cddc7",
+                        "surface-container-low": "#0d1c2d",
+                        "primary-container": "#0f172a",
+                        "surface-variant": "#273647",
+                        "secondary-container": "#00a6e0",
+                        "inverse-primary": "#565e74",
+                        "surface-dim": "#051424",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "surface-container-high": "#1c2b3c",
+                        "on-primary-container": "#798098",
+                        "tertiary-fixed": "#62fae3",
+                        "secondary-fixed": "#c4e7ff",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "outline": "#909097",
+                        "outline-variant": "#45464d",
+                        "on-secondary-container": "#00374d",
+                        "on-primary": "#283044",
+                        "tertiary-container": "#001c18",
+                        "on-secondary-fixed": "#001e2c",
+                        "background": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-secondary": "#00354a",
+                        "surface-container": "#122131",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "surface-container-lowest": "#010f1f",
+                        "inverse-on-surface": "#233143",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-background": "#d4e4fa",
+                        "surface-tint": "#bec6e0",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#273647",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#bec6e0",
+                        "on-surface": "#d4e4fa",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#009182",
+                        "inverse-surface": "#d4e4fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "20px",
+                        "section-margin": "32px",
+                        "unit": "4px",
+                        "gutter": "12px",
+                        "card-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top Navigation Bar -->
+<header class="bg-background/60 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/5 flex justify-between items-center w-full px-container-padding py-unit h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution portrait of a fit individual with focused eyes, representing a user profile photo. The lighting is moody and cinematic, with cool blue and teal highlights on their skin, reflecting the FORM AI premium dark-mode brand aesthetic. The background is softly blurred with subtle geometric data overlays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQE1slooqgZxaIFJLaLlxEHojGTObB_UBsetWcKK4HPUiHm72RrBCUs9k7REmlT2FMNTHBqU6TTXE7Q5pEUU-skHb30as4REfX0biQZKW6K5tZUxSoh0mXLGHI_OiEv8oj43hWCG8SfDPjC2iC5dC_jbXuFFpi2ZKkhFHpjbuucpgMT5q1HMD7O2T9UV_99TWz16Nz7tQD1g8lCM5-5b0LCalYkzH7vI4l9XUjHTq0pxZrRGYlHHOmGQ"/>
+</div>
+<h1 class="text-title-md font-title-md font-bold tracking-tight text-on-background">FORM AI</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="px-container-padding pt-6 space-y-card-gap">
+<!-- Priority & Insight Section -->
+<section class="relative overflow-hidden rounded-[16px] p-6 glass-panel border border-white/10">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-tertiary/20 blur-[64px] rounded-full"></div>
+<div class="relative z-10 space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-caps text-label-caps text-tertiary uppercase tracking-widest">Daily Priority</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile leading-tight">Optimizing Neural Recovery</h2>
+<p class="text-on-surface-variant font-body-md opacity-80">Your HRV is 12% below baseline. Shift today's heavy squats to tomorrow and focus on Zone 2 active recovery to prevent burnout.</p>
+<div class="pt-2">
+<button class="px-4 py-2 bg-secondary text-on-secondary-container font-label-caps text-label-caps rounded-lg hover:scale-95 transition-transform duration-200">
+                        Adjust Schedule
+                    </button>
+</div>
+</div>
+</section>
+<!-- Conversational Area -->
+<section class="space-y-card-gap">
+<!-- Coach Message -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="space-y-4 max-w-[85%]">
+<div class="bg-surface-container rounded-r-xl rounded-bl-xl p-4 border border-white/5">
+<p class="font-body-md text-on-surface">Good morning, Alex. Based on your sleep quality (84/100) and today's schedule, I've prepared a high-protein breakfast suggestion to fuel your afternoon session.</p>
+</div>
+<!-- Action Card: Suggested Meal -->
+<div class="bg-surface-container-high rounded-xl overflow-hidden border border-white/10 group transition-all hover:border-secondary/30">
+<div class="h-32 w-full overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A gourmet, high-protein breakfast bowl featuring poached eggs, sliced avocado, smoked salmon, and fresh microgreens on a dark ceramic plate. The photography is professional and minimalist, with sharp focus and a sophisticated dark background that matches the FORM AI athletic performance theme. Soft, natural morning light highlights the textures of the food." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz7NgcwMMU0kv8wUZ234fq2lXjV85nQ-sq5Nn-jY2DtO_XPkJt0ynvxirSRGhQ7s4azjAFHJgTWKWlWrVFF3bwi5DdPMWRas2I8Xk3Dv2XtIBl_NXSpUD3JrSfr_JAIeCUB_o4jPKV_jWYRtCV5ktu5o-fhVCsM_Gy9WZnBFAaTjUg6JuxNQZiDxQyyQOZn6ILMKuBJsg7w92-P8JhKoNHmc4a_Y4S99eTmRPMt1FhyTNU47_Ek-_HIw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent"></div>
+<div class="absolute bottom-2 left-4">
+<span class="bg-secondary/20 text-secondary font-label-caps text-[10px] px-2 py-0.5 rounded-full backdrop-blur-md border border-secondary/30">RECIPE</span>
+</div>
+</div>
+<div class="p-4 space-y-3">
+<div>
+<h3 class="font-title-md text-on-surface">Pro-Fuel Avocado Bowl</h3>
+<p class="text-label-caps text-outline font-mono-data">480 kcal • 35g Protein • 12g Net Carbs</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-secondary text-on-secondary-container font-label-caps text-label-caps py-2 rounded-lg active:scale-95 transition-transform">
+                                    Add to Log
+                                </button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User Response Placeholder (Visual) -->
+<div class="flex justify-end">
+<div class="bg-primary text-on-primary rounded-l-xl rounded-bt-xl p-4 max-w-[70%]">
+<p class="font-body-md">What should I eat for dinner instead?</p>
+</div>
+</div>
+<!-- Recommendation Card (The "Why") -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-tertiary/20 space-y-3 max-w-[85%]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">info</span>
+<span class="text-label-caps font-label-caps text-tertiary uppercase">Coach Analysis</span>
+</div>
+<p class="text-on-surface-variant text-sm italic">"Since we reduced your training volume today, we need to lower glycolytic intake by 15% this evening to maintain fat oxidation levels without sacrificing recovery."</p>
+<div class="pt-2 border-t border-white/5">
+<button class="text-secondary font-label-caps text-label-caps flex items-center gap-1">
+                            View Detailed Bio-Feedback <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Suggested Prompts -->
+<section class="pt-4 overflow-x-auto pb-2 no-scrollbar">
+<div class="flex gap-3 w-max">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-variant transition-colors whitespace-nowrap">
+                    "I missed my workout"
+                </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-variant transition-colors whitespace-nowrap">
+                    "Review my week"
+                </button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-variant transition-colors whitespace-nowrap">
+                    "Feeling low energy"
+                </button>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Action Area -->
+<div class="fixed bottom-24 left-0 w-full px-container-padding z-40">
+<div class="glass-panel rounded-2xl p-2 border border-white/10 shadow-2xl flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center text-outline hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline font-body-md py-3" placeholder="Message Coach..." type="text"/>
+<div class="flex items-center gap-2 pr-1">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-secondary text-on-secondary-container flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Nav Bar -->
+<nav class="bg-background/80 backdrop-blur-3xl docked full-width bottom-0 fixed z-50 border-t border-white/5 fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-2">
+<a class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-caps font-label-caps mt-1">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary transition-colors transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-label-caps font-label-caps mt-1">Coach</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="text-label-caps font-label-caps mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="text-label-caps font-label-caps mt-1">Training</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-label-caps font-label-caps mt-1">Progress</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the voice button
+        const micBtn = document.querySelector('button span[data-icon="mic"]')?.parentElement || document.querySelectorAll('button span')[1]?.parentElement;
+        if (micBtn) {
+            micBtn.addEventListener('click', () => {
+                micBtn.classList.toggle('text-error');
+                micBtn.classList.toggle('animate-pulse');
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FORM AI - Settings & Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .inset-input {
+            background: rgba(5, 20, 36, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-tertiary": "#003731",
+                        "surface": "#051424",
+                        "secondary": "#7bd0ff",
+                        "tertiary": "#3cddc7",
+                        "surface-container-low": "#0d1c2d",
+                        "primary-container": "#0f172a",
+                        "surface-variant": "#273647",
+                        "secondary-container": "#00a6e0",
+                        "inverse-primary": "#565e74",
+                        "surface-dim": "#051424",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "surface-container-high": "#1c2b3c",
+                        "on-primary-container": "#798098",
+                        "tertiary-fixed": "#62fae3",
+                        "secondary-fixed": "#c4e7ff",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "outline": "#909097",
+                        "outline-variant": "#45464d",
+                        "on-secondary-container": "#00374d",
+                        "on-primary": "#283044",
+                        "tertiary-container": "#001c18",
+                        "on-secondary-fixed": "#001e2c",
+                        "background": "#051424",
+                        "surface-bright": "#2c3a4c",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-secondary": "#00354a",
+                        "surface-container": "#122131",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "surface-container-lowest": "#010f1f",
+                        "inverse-on-surface": "#233143",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-background": "#d4e4fa",
+                        "surface-tint": "#bec6e0",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container-highest": "#273647",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#bec6e0",
+                        "on-surface": "#d4e4fa",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#009182",
+                        "inverse-surface": "#d4e4fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "12px",
+                        "card": "16px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "20px",
+                        "section-margin": "32px",
+                        "unit": "4px",
+                        "gutter": "12px",
+                        "card-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased pb-32">
+<!-- Top Navigation Bar -->
+<header class="bg-background/60 dark:bg-background/60 backdrop-blur-xl border-b border-white/5 dark:border-white/5 docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-container-padding py-unit h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-background">arrow_back</span>
+<h1 class="text-title-md font-title-md font-bold tracking-tight text-on-background dark:text-on-background">Profile</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary hover:opacity-80 transition-opacity cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young athletic male with short hair and a determined expression. The lighting is cinematic with deep shadows and soft highlights, emphasizing a high-performance athletic aesthetic. The background is a muted dark slate grey to maintain the premium FORM AI brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb6C2GQH--mwKW7thores4ACrGqgkW6ySan_1nKgljNQlJKRIoneP1RcDCO4LUMxcRz_lx5XL6xNpVJdLmMtXXkrCoNLHruL2XDmHjsTP3A6VRnnr0NcNcfjychAvdAIoVXgbijqUd7rL3XbG68tmhyZcXm3DEkTPKlEAW3b-Yvupxb5rjmpTgoD_AdoirG_67yoyx5qEd7Tq4GQB4ctKZkoMgk6-qJMxLkBpTc3IIkUITC8mt6C2zww"/>
+</div>
+</div>
+</header>
+<main class="max-w-screen-md mx-auto px-container-padding mt-8 space-y-card-gap">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center gap-4 text-center mb-section-margin">
+<div class="relative">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-secondary to-tertiary">
+<img class="w-full h-full rounded-full object-cover border-4 border-background" data-alt="A detailed close-up shot of a fitness professional named Alex, looking into the distance with a calm and intelligent expression. The setting is a high-tech gym with glowing blue accents in the background. The image is crisp, modern, and fits a premium athletic lifestyle app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDelFls_rqeHC93tj8jzUCXQ55t51rGPE573wDm6CGwzrEMlGm25H40yPXdWrWwrlYho2lE8SluxqtePirIOTL4ScSr0KLUXB_w2kHooxIgn736h4-fHgM_d7ZuD3xNOuoBSXbnc1buhjHqYIAuJI1uqwKxcyXipRg7yiUNMSQ-xnVOS2ZMnsn6Gk41Op6Ez7Fi7NJdWeX-fedpoT2AZsy3tS6Y8WCIgJucWLt9MG-ZVpaHuMHgcfqZw"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary p-1.5 rounded-full text-on-secondary-container">
+<span class="material-symbols-outlined text-sm block">edit</span>
+</div>
+</div>
+<div>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile">Alex</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Recomposition Goal • Advanced Elite</p>
+</div>
+</section>
+<!-- Nutrition & Training Bento Row -->
+<div class="grid grid-cols-2 gap-card-gap">
+<div class="glass-card rounded-card p-4 space-y-2">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-xl">restaurant</span>
+<span class="font-label-caps text-label-caps">Nutrition</span>
+</div>
+<div class="space-y-1">
+<p class="font-mono-data text-mono-data">2,450 kcal</p>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-3/4"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Target Met: 85%</p>
+</div>
+</div>
+<div class="glass-card rounded-card p-4 space-y-2">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-xl">fitness_center</span>
+<span class="font-label-caps text-label-caps">Training</span>
+</div>
+<div class="space-y-1">
+<p class="font-mono-data text-mono-data">5 Sessions/wk</p>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-4/5"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Strength focus</p>
+</div>
+</div>
+</div>
+<!-- AI Coach Memory Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase">AI Coach Memory</h3>
+<button class="text-secondary text-xs hover:opacity-80">Edit History</button>
+</div>
+<div class="glass-card rounded-card p-4 space-y-4">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-2 rounded-xl">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="flex-1 space-y-2">
+<p class="text-body-md font-body-md text-on-surface">"FORM AI remembers your constraints to tailor every workout and meal."</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-xs border border-white/5 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Dairy allergy
+                            </span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-xs border border-white/5 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Train at 6 PM
+                            </span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-xs border border-white/5 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Knees fatigue early
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Settings List -->
+<section class="glass-card rounded-card divide-y divide-white/5 overflow-hidden">
+<!-- Language Switch -->
+<div class="flex items-center justify-between p-4 active:scale-[0.98] transition-transform duration-200 cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">language</span>
+<span class="text-body-md font-body-md">Language</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant text-sm">English</span>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</div>
+</div>
+<!-- Appearance Toggle -->
+<div class="flex items-center justify-between p-4 group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">dark_mode</span>
+<span class="text-body-md font-body-md">Appearance</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-1 rounded-full border border-white/5">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-secondary text-on-secondary-container transition-all">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-sm">light_mode</span>
+</button>
+</div>
+</div>
+<!-- Health App Integration -->
+<div class="flex items-center justify-between p-4 active:scale-[0.98] transition-transform duration-200 cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">favorite</span>
+<span class="text-body-md font-body-md">Apple Health</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-tertiary text-xs font-label-caps bg-tertiary-container px-2 py-0.5 rounded-full">Connected</span>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Secondary Actions -->
+<section class="glass-card rounded-card divide-y divide-white/5 overflow-hidden">
+<div class="flex items-center justify-between p-4 cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors">description</span>
+<span class="text-body-md font-body-md">Privacy Policy</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">open_in_new</span>
+</div>
+<div class="flex items-center justify-between p-4 cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors">gavel</span>
+<span class="text-body-md font-body-md">Terms of Service</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">open_in_new</span>
+</div>
+</section>
+<!-- Account Deletion / Danger Zone -->
+<section class="pt-4">
+<button class="w-full p-4 border border-error/20 bg-error-container/10 text-error rounded-card flex items-center justify-center gap-2 active:scale-[0.98] transition-transform duration-200">
+<span class="material-symbols-outlined">delete_forever</span>
+<span class="font-body-md">Delete Account</span>
+</button>
+<p class="text-center text-xs text-outline mt-6 px-8">
+                Version 4.2.1-stable • FORM AI Premium Member since 2023
+            </p>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="bg-background/80 dark:bg-background/80 backdrop-blur-3xl border-t border-white/5 dark:border-white/5 docked full-width bottom-0 fixed z-50 fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-2">
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-caps font-label-caps">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-caps font-label-caps">Coach</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="text-label-caps font-label-caps">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline dark:text-outline transition-colors hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="text-label-caps font-label-caps">Training</span>
+</a>
+<!-- ACTIVE ITEM: Progress maps to the user's Profile context -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary transition-colors scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="text-label-caps font-label-caps">Progress</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for switches and interactive states
+        document.querySelectorAll('.active\\:scale-\\[0\\.98\\]').forEach(el => {
+            el.addEventListener('mousedown', () => el.style.transform = 'scale(0.98)');
+            el.addEventListener('mouseup', () => el.style.transform = 'scale(1)');
+            el.addEventListener('mouseleave', () => el.style.transform = 'scale(1)');
+        });
+
+        // Simple Language Switch Logic Mockup
+        const langItems = document.querySelectorAll('.cursor-pointer');
+        langItems.forEach(item => {
+            if(item.innerText.includes('Language')) {
+                item.addEventListener('click', () => {
+                    const currentLang = item.querySelector('.text-on-surface-variant');
+                    currentLang.innerText = currentLang.innerText === 'English' ? 'Arabic' : 'English';
+                });
+            }
+        });
+    </script>
+</body></html>

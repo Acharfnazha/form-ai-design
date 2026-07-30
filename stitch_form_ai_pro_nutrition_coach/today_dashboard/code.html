@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-tertiary": "#003731",
+                    "surface": "#051424",
+                    "secondary": "#7bd0ff",
+                    "tertiary": "#3cddc7",
+                    "surface-container-low": "#0d1c2d",
+                    "primary-container": "#0f172a",
+                    "surface-variant": "#273647",
+                    "secondary-container": "#00a6e0",
+                    "inverse-primary": "#565e74",
+                    "surface-dim": "#051424",
+                    "tertiary-fixed-dim": "#3cddc7",
+                    "surface-container-high": "#1c2b3c",
+                    "on-primary-container": "#798098",
+                    "tertiary-fixed": "#62fae3",
+                    "secondary-fixed": "#c4e7ff",
+                    "secondary-fixed-dim": "#7bd0ff",
+                    "outline": "#909097",
+                    "outline-variant": "#45464d",
+                    "on-secondary-container": "#00374d",
+                    "on-primary": "#283044",
+                    "tertiary-container": "#001c18",
+                    "on-secondary-fixed": "#001e2c",
+                    "background": "#051424",
+                    "surface-bright": "#2c3a4c",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary-fixed": "#00201c",
+                    "on-secondary": "#00354a",
+                    "surface-container": "#122131",
+                    "on-secondary-fixed-variant": "#004c69",
+                    "surface-container-lowest": "#010f1f",
+                    "inverse-on-surface": "#233143",
+                    "on-surface-variant": "#c6c6cd",
+                    "on-background": "#d4e4fa",
+                    "surface-tint": "#bec6e0",
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-highest": "#273647",
+                    "on-primary-fixed": "#131b2e",
+                    "primary": "#bec6e0",
+                    "on-surface": "#d4e4fa",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#009182",
+                    "inverse-surface": "#d4e4fa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "10px",
+                    "card": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "20px",
+                    "section-margin": "32px",
+                    "unit": "4px",
+                    "gutter": "12px",
+                    "card-gap": "16px"
+            },
+            "fontFamily": {
+                    "mono-data": ["Geist"],
+                    "label-caps": ["Geist"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior: none;
+        }
+        .ios-blur {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+        }
+        .card-border {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .macro-ring {
+            transform: rotate(-90deg);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .active-scale:active {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="bg-background/60 backdrop-blur-xl border-b border-white/5 docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-container-padding py-unit h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a fit individual with short dark hair, wearing premium athletic apparel. The lighting is dramatic high-contrast, typical of a high-end fitness brand like FORM AI, with deep shadows and soft highlights against a dark slate background. The atmosphere is focused and intelligent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX6U9T8UBdiat1L3bxTZ4fBZZ6oOoaz7QOupVY2Rh8_pr2QK_vH3AfkGV231zjbssW1oF9ru-31dBXKDCDpH99W1cqS0FHD4_fQ64429u1YWUUEZVKIswd_HBK6cbey1narlujkFAByEkfOASQmzN4EkArEyOIxAfWb9cOXXngI-7P6qnXXQ0-MGYyoZg-7e4Sxm-0qIwLnqL-xaHF5n0vQt6dWsym9hwdONJmULZ61VnbzLAiXdz5HA"/>
+</div>
+<span class="text-title-md font-title-md font-bold tracking-tight text-on-background">FORM AI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-background active-scale">language</button>
+<button class="material-symbols-outlined text-on-background active-scale">notifications</button>
+</div>
+</header>
+<main class="flex-1 px-container-padding pt-6 pb-24 space-y-6">
+<!-- Greeting Section -->
+<section class="space-y-1">
+<p class="text-label-caps font-label-caps text-secondary opacity-80">MONDAY, OCT 23</p>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-background">Good morning, Alex</h1>
+</section>
+<!-- Bento Grid: Macro Summary & Coach Insight -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<!-- Nutrition Card -->
+<div class="bg-surface-container rounded-card p-5 card-border flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">CALORIES</p>
+<h2 class="text-display-lg font-display-lg text-secondary">1,420 <span class="text-title-md font-title-md text-outline">/ 2,250</span></h2>
+</div>
+<div class="relative w-20 h-20">
+<svg class="w-full h-full macro-ring">
+<circle class="text-white/5" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary" cx="40" cy="40" fill="transparent" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="64" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between pt-4 border-t border-white/5">
+<div class="text-center">
+<p class="text-label-caps font-label-caps text-tertiary">110g</p>
+<p class="text-[10px] text-outline">PROTEIN</p>
+</div>
+<div class="text-center">
+<p class="text-label-caps font-label-caps text-secondary">160g</p>
+<p class="text-[10px] text-outline">CARBS</p>
+</div>
+<div class="text-center">
+<p class="text-label-caps font-label-caps text-error">42g</p>
+<p class="text-[10px] text-outline">FAT</p>
+</div>
+</div>
+</div>
+<!-- Coach Insight Card -->
+<div class="bg-primary-container rounded-card p-5 card-border relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-tertiary opacity-30 text-5xl">psychology</span>
+</div>
+<div class="z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-label-caps font-label-caps text-tertiary">COACH INSIGHT</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface leading-relaxed">
+                        You have <span class="font-bold text-secondary">Upper Body A</span> at 6:00 PM. A balanced lunch with 40-50g of protein will support your session.
+                    </p>
+</div>
+<button class="mt-4 text-label-caps font-label-caps text-secondary flex items-center gap-1 active-scale">
+                    VIEW RECOMMENDATION <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Workout Preview Card -->
+<section class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-title-md font-title-md text-on-background">Today's Workout</h3>
+<button class="text-label-caps font-label-caps text-secondary">VIEW ALL</button>
+</div>
+<div class="bg-surface-container rounded-card overflow-hidden card-border group active-scale">
+<div class="h-40 relative">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-700" data-alt="A cinematic, low-angle shot of a high-end home gym featuring matte black equipment and a soft blue ambient glow. The focus is on a pair of sleek adjustable dumbbells on a dark textured mat. The atmosphere is premium and motivating, consistent with a high-performance dark-mode fitness application." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0knyJTImHhJa-LWKDyPLBsJeWh40k5JkBEvMy9Qgwh92UUcWzdZlwfU_tO3MldUWWrTnhF8nkaJL6efZkz79D_pxN8917LmIb27H_T4kEg-WoNk328ogZgEhUAza78TRAr9K8vB_lVME1IA82iR9YQCQAQgIye7iT1gC0MhLyWtD1fOyrgkN4qUSmjcK0azZglUay_82Yx27-yX-rF2fNvu4pnH1Bwa42XZc5LtjUYn8SPCOp2FKfWw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-secondary text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-bold">STRENGTH</span>
+<h4 class="text-title-md font-title-md text-white mt-1">Upper Body A: Power</h4>
+</div>
+</div>
+<div class="p-4 flex justify-between items-center">
+<div class="flex gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-outline text-lg">schedule</span>
+<span class="text-mono-data font-mono-data text-on-surface-variant">55m</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-outline text-lg">local_fire_department</span>
+<span class="text-mono-data font-mono-data text-on-surface-variant">420 kcal</span>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-xl text-label-caps font-label-caps active-scale">START</button>
+</div>
+</div>
+</section>
+<!-- Horizontal Scroll: Recent Meals & Water -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<!-- Water Tracker -->
+<div class="bg-surface-container rounded-card p-5 card-border flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">HYDRATION</p>
+<h4 class="text-title-md font-title-md text-on-background">1.8 <span class="text-sm text-outline">/ 3.5 L</span></h4>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center active-scale" onclick="updateWater(250)">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Recent Meals -->
+<section class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h3 class="text-title-md font-title-md text-on-background">Recent Meals</h3>
+<button class="material-symbols-outlined text-secondary active-scale">add_circle</button>
+</div>
+<div class="space-y-2">
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between card-border active-scale">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A top-down macro shot of a nutritious breakfast bowl with greek yogurt, fresh blueberries, almonds, and a drizzle of honey. The food is beautifully plated in a dark ceramic bowl, emphasized by natural soft lighting. The colors are vibrant and fresh, contrasting against the dark UI theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYMiGFeD-lnsl-YagzCEgmiA2hdpCnJYvaA6MTOA5PiZeJTkPJXO5tzV7S9RU5ps50YVnBcNCmqEC4YIQthsxUrcNZZlTwxAC-L0nWX6Gq9-3DftZt1mKrCH-uLYCSDYvKorzYzmppGzHPx6cqtrNhW1ENtilVWPIG5ar3VXYq-MKti51XNOHl1Gjmxt3qvQi7GAZJe1pSIpNyV-4WAuuv9A3WhpMXXUSqQqHvaGf8dUsYYlfnuPR29w"/>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface font-semibold">Greek Yogurt Bowl</p>
+<p class="text-label-caps font-label-caps text-outline text-[10px]">BREAKFAST • 8:15 AM</p>
+</div>
+</div>
+<p class="text-mono-data font-mono-data text-secondary">340 kcal</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between card-border active-scale">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-end restaurant-style plate of grilled chicken breast with roasted sweet potatoes and steamed broccoli. The presentation is clean and professional, using an overhead perspective. The lighting is warm and inviting, highlighting textures of the healthy, performance-driven meal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs1XWRLMaMU4MlDG5-EAhGE7cN3NryYUGSYTWbyz7_bs7f1CeWXXfliF1HmpquJxZ-GTg2vjFcqBLPX1lvxLIE5L_gq1_NzzyebXHRa1akKgciVMtZWp_NpqvYWmWB6nY6MdJzwoB_ja7GbRTia7q__yZ3fHRSCpyi34tl3xsqhoY09McU471kfGudWiUYxLDFfQK67ROXVXR16-cDUFhpn4imIzuR7gB3jy84ehDVI_y6G0LfOTtiEg"/>
+</div>
+<div>
+<p class="text-body-md font-body-md text-on-surface font-semibold">Chicken &amp; Sweet Potato</p>
+<p class="text-label-caps font-label-caps text-outline text-[10px]">LUNCH • 1:30 PM</p>
+</div>
+</div>
+<p class="text-mono-data font-mono-data text-secondary">580 kcal</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full bg-background/80 backdrop-blur-3xl border-t border-white/5 flex justify-around items-center px-4 pb-8 pt-2 z-50">
+<button class="flex flex-col items-center justify-center text-secondary transition-colors active-scale">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-label-caps font-label-caps mt-1">Today</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim active-scale">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-caps font-label-caps mt-1">Coach</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-xl active-scale">
+<span class="material-symbols-outlined text-3xl">center_focus_strong</span>
+</button>
+</div>
+<button class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim active-scale">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="text-label-caps font-label-caps mt-1">Training</span>
+</button>
+<button class="flex flex-col items-center justify-center text-outline transition-colors hover:text-primary-fixed-dim active-scale">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-label-caps font-label-caps mt-1">Progress</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for water tracker
+        function updateWater(amount) {
+            console.log('Adding ' + amount + 'ml of water');
+            // Logic would go here to update UI state
+        }
+
+        // Language toggle simulation
+        const langBtn = document.querySelectorAll('.material-symbols-outlined')[0];
+        let isRtl = false;
+        langBtn.addEventListener('click', () => {
+            isRtl = !isRtl;
+            document.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+            document.body.style.fontFamily = isRtl ? 'system-ui, sans-serif' : 'Inter, sans-serif';
+        });
+
+        // Simple observer for scroll effects
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section, .bg-surface-container').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
